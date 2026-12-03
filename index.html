@@ -1,0 +1,398 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpark</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">✦</div>
+                <h2>StudySpark</h2>
+            </div>
+
+            <p class="menu-label">MENU</p>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-link active" data-page="dashboard">
+                    <span class="nav-icon">⌂</span>
+                    Dashboard
+                </a>
+
+                <a href="#" class="nav-link" data-page="tasks">
+                    <span class="nav-icon">☑</span>
+                    My Tasks
+                </a>
+
+                <a href="#" class="nav-link" data-page="focus">
+                    <span class="nav-icon">◷</span>
+                    Focus Zone
+                </a>
+
+                <a href="#" class="nav-link" data-page="mood">
+                    <span class="nav-icon">☻</span>
+                    Study Mood
+                </a>
+
+                <a href="#" class="nav-link" data-page="boost">
+                    <span class="nav-icon">✧</span>
+                    Daily Boost
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-note">
+                    <span>✦</span>
+                    <p>Small steps lead to big achievements.</p>
+                </div>
+                <p class="sidebar-footer">StudySpark © 2026</p>
+            </div>
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- DASHBOARD PAGE -->
+            <section class="page active" id="dashboard">
+
+                <header class="page-header">
+                    <div>
+                        <p class="welcome-label">YOUR STUDY SPACE</p>
+                        <h1>Welcome back! <span>✦</span></h1>
+                        <p class="subtitle">Let's make today a productive day.</p>
+                    </div>
+
+                    <div class="date-box" id="currentDate"></div>
+                </header>
+
+                <div class="dashboard-banner">
+                    <div>
+                        <p class="banner-small">YOUR DAILY JOURNEY</p>
+                        <h2>Every step counts.</h2>
+                        <p>Stay focused, stay consistent, and keep moving forward.</p>
+                    </div>
+                    <div class="banner-decoration">✦</div>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Your Overview</h2>
+                    <p>A quick look at your progress.</p>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon blue-icon">☑</span>
+                            <span class="stat-label">Total Tasks</span>
+                        </div>
+                        <h3 id="totalTasks">0</h3>
+                        <p>Tasks in your list</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon purple-icon">✓</span>
+                            <span class="stat-label">Completed</span>
+                        </div>
+                        <h3 id="completedTasks">0</h3>
+                        <p>Tasks completed</p>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span class="stat-icon lavender-icon">⌛</span>
+                            <span class="stat-label">Remaining</span>
+                        </div>
+                        <h3 id="remainingTasks">0</h3>
+                        <p>Tasks left to do</p>
+                    </div>
+
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <div>
+                            <h3>Daily Progress</h3>
+                            <p id="progressMessage">Your progress will appear here as you complete tasks.</p>
+                        </div>
+                        <span id="progressPercentage">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Explore StudySpark</h2>
+                    <p>Choose the space you need today.</p>
+                </div>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card" data-target="tasks">
+                        <div class="feature-icon blue-icon">☑</div>
+                        <h3>My Tasks</h3>
+                        <p>Organize your tasks and track your progress.</p>
+                        <span class="feature-link">Open tasks →</span>
+                    </div>
+
+                    <div class="feature-card" data-target="focus">
+                        <div class="feature-icon purple-icon">◷</div>
+                        <h3>Focus Zone</h3>
+                        <p>Give your attention to one thing at a time.</p>
+                        <span class="feature-link">Start focusing →</span>
+                    </div>
+
+                    <div class="feature-card" data-target="mood">
+                        <div class="feature-icon lavender-icon">☻</div>
+                        <h3>Study Mood</h3>
+                        <p>Check in with yourself before studying.</p>
+                        <span class="feature-link">Check your mood →</span>
+                    </div>
+
+                    <div class="feature-card" data-target="boost">
+                        <div class="feature-icon mauve-icon">✧</div>
+                        <h3>Daily Boost</h3>
+                        <p>Find a little motivation for your day.</p>
+                        <span class="feature-link">Get inspired →</span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- MY TASKS PAGE -->
+            <section class="page" id="tasks">
+
+                <header class="page-header">
+                    <div>
+                        <p class="welcome-label">ORGANIZE YOUR WORK</p>
+                        <h1>My Tasks <span>☑</span></h1>
+                        <p class="subtitle">One task at a time.</p>
+                    </div>
+                </header>
+
+                <div class="tasks-summary">
+                    <div>
+                        <h2>Your task list</h2>
+                        <p>Write down what you need to accomplish.</p>
+                    </div>
+                    <div class="task-counter">
+                        <span id="taskPageCounter">0 tasks</span>
+                    </div>
+                </div>
+
+                <form id="taskForm" class="task-form">
+                    <input
+                        type="text"
+                        id="taskInput"
+                        placeholder="Write a new task..."
+                        maxlength="120"
+                        autocomplete="off"
+                        required
+                    >
+                    <button type="submit" class="primary-button">+ Add Task</button>
+                </form>
+
+                <div class="task-progress-card">
+                    <div class="progress-header">
+                        <div>
+                            <h3>Your progress</h3>
+                            <p>Every completed task is a step forward.</p>
+                        </div>
+                        <span id="taskProgressPercentage">0%</span>
+                    </div>
+
+                    <div class="progress-track">
+                        <div class="progress-fill" id="taskProgressBar"></div>
+                    </div>
+                </div>
+
+                <div class="task-list-container">
+                    <div class="task-list-header">
+                        <h3>Your Tasks</h3>
+                    </div>
+
+                    <ul id="taskList" class="task-list"></ul>
+
+                    <div id="emptyTasks" class="empty-state">
+                        <div class="empty-icon">✦</div>
+                        <h3>No tasks yet</h3>
+                        <p>Add your first task and start organizing your day.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- FOCUS ZONE PAGE -->
+            <section class="page" id="focus">
+
+                <header class="page-header">
+                    <div>
+                        <p class="welcome-label">TIME TO CONCENTRATE</p>
+                        <h1>Focus Zone <span>◷</span></h1>
+                        <p class="subtitle">Focus on one thing. Give it your best.</p>
+                    </div>
+                </header>
+
+                <div class="focus-card">
+
+                    <div class="focus-heading">
+                        <span class="focus-symbol">✦</span>
+                        <h2>Focus Session</h2>
+                        <p>Work with focus, then take a short break to recharge.</p>
+                    </div>
+
+                    <div class="timer-mode-buttons" aria-label="Choose timer mode">
+                        <button id="focusMode" class="timer-mode-button active" type="button">Focus · 25 min</button>
+                        <button id="breakMode" class="timer-mode-button" type="button">Short Break · 5 min</button>
+                    </div>
+
+                    <div class="timer-circle">
+                        <div class="timer-inner">
+                            <span id="timerDisplay">25:00</span>
+                            <p id="timerModeLabel">FOCUS TIME</p>
+                        </div>
+                    </div>
+
+                    <div class="timer-buttons">
+                        <button id="startTimer" class="primary-button" type="button">Start</button>
+                        <button id="pauseTimer" class="secondary-button" type="button">Pause</button>
+                        <button id="resetTimer" class="secondary-button" type="button">Reset</button>
+                    </div>
+
+                    <div id="timerMessage" class="timer-message" aria-live="polite">
+                        Ready when you are.
+                    </div>
+                </div>
+
+                <div class="focus-tip">
+                    <span>✧</span>
+                    <div>
+                        <h3>A little reminder</h3>
+                        <p>Put distractions aside and focus on the task in front of you.</p>
+                    </div>
+                </div>
+
+            </section>
+
+
+            <!-- STUDY MOOD PAGE -->
+            <section class="page" id="mood">
+
+                <header class="page-header">
+                    <div>
+                        <p class="welcome-label">CHECK IN WITH YOURSELF</p>
+                        <h1>Study Mood <span>☻</span></h1>
+                        <p class="subtitle">How are you feeling about studying today?</p>
+                    </div>
+                </header>
+
+                <div class="mood-container">
+
+                    <div class="mood-heading">
+                        <h2>Choose your mood</h2>
+                        <p>There is no wrong answer. Be honest with yourself.</p>
+                    </div>
+
+                    <div class="mood-grid">
+
+                        <button class="mood-card" data-mood="motivated">
+                            <span class="mood-emoji">✦</span>
+                            <h3>Motivated</h3>
+                            <p>Ready to get things done.</p>
+                        </button>
+
+                        <button class="mood-card" data-mood="normal">
+                            <span class="mood-emoji">☺</span>
+                            <h3>Normal</h3>
+                            <p>Taking things at my own pace.</p>
+                        </button>
+
+                        <button class="mood-card" data-mood="tired">
+                            <span class="mood-emoji">☁</span>
+                            <h3>Tired</h3>
+                            <p>I need to take it easy.</p>
+                        </button>
+
+                        <button class="mood-card" data-mood="stressed">
+                            <span class="mood-emoji">♡</span>
+                            <h3>Stressed</h3>
+                            <p>Things feel a little overwhelming.</p>
+                        </button>
+
+                    </div>
+
+                    <div id="moodMessage" class="mood-message">
+                        <span>✧</span>
+                        <p>Select a mood to receive a message.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- DAILY BOOST PAGE -->
+            <section class="page" id="boost">
+
+                <header class="page-header">
+                    <div>
+                        <p class="welcome-label">A LITTLE INSPIRATION</p>
+                        <h1>Daily Boost <span>✧</span></h1>
+                        <p class="subtitle">A reminder to keep believing in your progress.</p>
+                    </div>
+                </header>
+
+                <div class="quote-container">
+                    <img
+                        class="quote-background"
+                        src="assets/daily_boost.jpeg"
+                        alt="A peaceful study desk overlooking a sunset"
+                    >
+                    <div class="quote-overlay">
+                        <div class="quote-decoration">“</div>
+
+                        <div class="quote-card">
+                            <p id="quoteText">Your next step matters, no matter how small.</p>
+                        </div>
+
+                        <p class="quote-caption">A little reminder for your journey.</p>
+
+                        <button id="newQuoteButton" class="primary-button" type="button">
+                            ✧ New Motivation
+                        </button>
+                    </div>
+                </div>
+
+                <div class="boost-reminder">
+                    <span>♡</span>
+                    <div>
+                        <h3>Remember</h3>
+                        <p>You don't need to have everything figured out. Just keep taking small steps.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="quotes.js"></script>
+    <script src="script.js"></script>
+
+</body>
+</html>
