@@ -594,4 +594,4 @@ function changeQuote() {
 
 newQuoteButton.addEventListener("click", changeQuote);
 
-changeQuote();
+changeQuote() ;

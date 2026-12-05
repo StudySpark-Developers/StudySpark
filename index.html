@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>StudySpark</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="planner.css">
 </head>
 <body>
 
@@ -45,6 +46,11 @@
                     <span class="nav-icon">✧</span>
                     Daily Boost
                 </a>
+
+                <a href="#" class="nav-link" data-page="planner">
+                    <span class="nav-icon">▦</span>
+                    Study Planner
+                </a>
             </nav>
 
             <div class="sidebar-bottom">
@@ -55,7 +61,6 @@
                 <p class="sidebar-footer">StudySpark © 2026</p>
             </div>
         </aside>
-
 
         <!-- MAIN CONTENT -->
         <main class="main-content">
@@ -167,10 +172,17 @@
                         <span class="feature-link">Get inspired →</span>
                     </div>
 
+                    <!-- NEW STUDY PLANNER CARD -->
+                    <div class="feature-card" data-target="planner">
+                        <div class="feature-icon lavender-icon">▦</div>
+                        <h3>Study Planner</h3>
+                        <p>Plan your study sessions and organize your week.</p>
+                        <span class="feature-link">Open planner →</span>
+                    </div>
+
                 </div>
 
             </section>
-
 
             <!-- MY TASKS PAGE -->
             <section class="page" id="tasks">
@@ -235,7 +247,6 @@
 
             </section>
 
-
             <!-- FOCUS ZONE PAGE -->
             <section class="page" id="focus">
 
@@ -287,7 +298,6 @@
                 </div>
 
             </section>
-
 
             <!-- STUDY MOOD PAGE -->
             <section class="page" id="mood">
@@ -344,7 +354,6 @@
 
             </section>
 
-
             <!-- DAILY BOOST PAGE -->
             <section class="page" id="boost">
 
@@ -387,12 +396,111 @@
 
             </section>
 
+            <!-- STUDY PLANNER PAGE -->
+            <section class="page" id="planner">
+
+                <header class="page-header">
+                    <div>
+                        <p class="welcome-label">PLAN YOUR STUDY TIME</p>
+                        <h1>Study Planner <span>▦</span></h1>
+                        <p class="subtitle">Organize your subjects and plan your study sessions.</p>
+                    </div>
+                </header>
+
+                <div class="planner-container">
+
+                    <!-- ADD SESSION FORM -->
+                    <div class="planner-form-card">
+
+                        <div class="planner-card-heading">
+                            <h2>Add a study session</h2>
+                            <p>Choose a subject, describe your session and set its day and time.</p>
+                        </div>
+
+                        <form id="plannerForm" class="planner-form">
+
+                            <div class="planner-field">
+                                <label for="plannerSubject">Subject</label>
+                                <input
+                                    type="text"
+                                    id="plannerSubject"
+                                    placeholder="e.g. Mathematics"
+                                    maxlength="60"
+                                    required
+                                >
+                            </div>
+
+                            <div class="planner-field">
+                                <label for="plannerSession">Study session</label>
+                                <input
+                                    type="text"
+                                    id="plannerSession"
+                                    placeholder="e.g. Revise chapter 2"
+                                    maxlength="100"
+                                    required
+                                >
+                            </div>
+
+                            <div class="planner-field">
+                                <label for="plannerDay">Day</label>
+                                <select id="plannerDay" required>
+                                    <option value="">Choose a day</option>
+                                    <option value="Monday">Monday</option>
+                                    <option value="Tuesday">Tuesday</option>
+                                    <option value="Wednesday">Wednesday</option>
+                                    <option value="Thursday">Thursday</option>
+                                    <option value="Friday">Friday</option>
+                                    <option value="Saturday">Saturday</option>
+                                    <option value="Sunday">Sunday</option>
+                                </select>
+                            </div>
+
+                            <div class="planner-field">
+                                <label for="plannerTime">Time</label>
+                                <input
+                                    type="time"
+                                    id="plannerTime"
+                                    required
+                                >
+                            </div>
+
+                            <button type="submit" class="planner-add-button">
+                                + Add Session
+                            </button>
+
+                        </form>
+                    </div>
+
+                    <!-- WEEKLY SCHEDULE -->
+                    <div class="planner-schedule-card">
+
+                        <div class="planner-card-heading">
+                            <h2>Your weekly schedule</h2>
+                            <p>Your planned study sessions will appear here.</p>
+                        </div>
+
+                        <div id="plannerList" class="planner-list"></div>
+
+                        <div id="emptyPlanner" class="planner-empty-state">
+                            <div class="planner-empty-icon">✦</div>
+                            <h3>No sessions planned yet</h3>
+                            <p>Add your first study session to organize your week.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
         </main>
 
     </div>
 
+    <!-- JAVASCRIPT FILES -->
     <script src="quotes.js"></script>
     <script src="script.js"></script>
+    <script src="planner.js"></script>
 
 </body>
 </html>
